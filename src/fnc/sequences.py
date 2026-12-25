@@ -330,6 +330,7 @@ def findindex(iteratee, seq):
 def findlast(iteratee, seq):
     """
     This function is like :func:`find` except it iterates over elements of `seq` from right to left.
+    Iterables that do not support ``reversed()`` must be finite and are buffered before searching.
 
     Examples:
         >>> findlast(lambda x: x >= 3, [1, 2, 3, 4])
@@ -347,7 +348,11 @@ def findlast(iteratee, seq):
     Returns:
         Last element found or ``None``.
     """
-    return find(iteratee, reversed(seq))
+    try:
+        items = reversed(seq)
+    except TypeError:
+        items = reversed(tuple(seq))
+    return find(iteratee, items)
 
 
 def findlastindex(iteratee, seq):

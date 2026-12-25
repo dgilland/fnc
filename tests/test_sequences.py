@@ -318,6 +318,26 @@ def test_findlast(case):
     assert fnc.findlast(*case["args"]) == case["expected"]
 
 
+def test_findlast_on_filtered_records():
+    records = [{"n": 1}, {"n": 2}, {"n": 3}, {"n": 4}]
+    assert fnc.findlast({"n": 3}, fnc.filter("n", records)) is records[2]
+
+
+def test_findlast_checks_generator_from_right_until_match():
+    seen = []
+
+    def odd(n):
+        seen.append(n)
+        return n % 2
+
+    assert fnc.findlast(odd, (n for n in range(1, 5))) == 3
+    assert seen == [4, 3]
+
+
+def test_findlast_empty_iterator():
+    assert fnc.findlast(None, iter(())) is None
+
+
 @parametrize(
     "case",
     [

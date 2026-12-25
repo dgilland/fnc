@@ -12,3 +12,4 @@ Contributors
 ------------
 
 - Mateeh Ullah, `MateehUllah@github <https://github.com/MateehUllah>`_
+- `anticipate218@github <https://github.com/anticipate218>`_
