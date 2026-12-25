@@ -23,7 +23,7 @@ Features
 - Shorthand-style iteratees (callbacks) to easily filter and map data.
 - String object-path support for references nested data structures.
 - 100% test coverage.
-- Python 3.6+
+- Python 3.10+
 
 
 Quickstart
@@ -64,9 +64,9 @@ Filter active users:
     active_users = fnc.filter({'active': True}, users)
     # <filter object at 0x7fa85940ec88>
 
-    active_uesrs = list(active_users)
-    # [{'name': 'Jack', 'email': 'jack@example.org', 'active': True},
-    #  {'name': 'Max', 'email': 'max@example.com', 'active': True}]
+    active_users = list(active_users)
+    # [{'id': 1, 'name': 'Jack', 'email': 'jack@example.org', 'active': True},
+    #  {'id': 2, 'name': 'Max', 'email': 'max@example.com', 'active': True}]
 
 
 Get a list of email addresses:
