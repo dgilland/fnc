@@ -12,3 +12,4 @@ Contributors
 ------------
 
 - Mateeh Ullah, `MateehUllah@github <https://github.com/MateehUllah>`_
+- Immortal White, `ImmortalWhiteIsBack@github <https://github.com/ImmortalWhiteIsBack>`_
